@@ -1,0 +1,35 @@
+{
+  "microscope": "Olympus IX73 P2F",
+  "camera": "Olympus DP23M #2",
+  "objective": "LUCPLFLN PH 40x / 0.60",
+  "numerical_aperture": 0.6,
+  "magnification": "40x",
+  "immersion_medium": "air",
+  "resolution_px": {
+    "width": 3088,
+    "height": 2076
+  },
+  "bit_depth": 8,
+  "pixel_type": "uint8 grayscale",
+  "channels": 1,
+  "pixel_size_um": {
+    "x": 0.06,
+    "y": 0.06
+  },
+  "field_of_view_um": {
+    "x": 185.3,
+    "y": 124.6
+  },
+  "exposure_time_ms": 5.81,
+  "gain": "2.29x",
+  "binning": "1x1",
+  "averaged_frames": 4,
+  "mirroring": {
+    "horizontal": true,
+    "vertical": true
+  },
+  "shutter": "rolling",
+  "acquisition_software": "Olympus cellSens Dimension 4.2.1",
+  "observation_method": "PH",
+  "observation_method_type": "FL"
+}

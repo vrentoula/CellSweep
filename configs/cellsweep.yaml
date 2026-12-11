@@ -1,0 +1,86 @@
+# CellSweep configuration: frozen settings of the released model.
+# AIS 2.5 (per-plane amodal instance segmentation, 5-plane input) -> PT (plane tracking + filter) -> TR (track refinement)
+# -> count N = number of kept tracks.
+
+preprocessing:
+  # u = ((M - mean) / sd) / u_scale + 0.5, M = -LoG_1.75(log(raw / background * 100 + 1)); u is not clipped.
+  # mean / sd: over the 71 evaluated planes of the 4 dev stacks (every 4th pixel in x and y).
+  mean: 0.0008524274601424444
+  sd: 0.005392560255982283
+  u_scale: 8.0
+
+inference:
+  tile_size: 512                    # px; tiles overlap by `overlap` px, each tile keeps what it owns
+  overlap: 160
+  batch_tiles: 2
+  proposal_max_per_tile: 128        # K: centre-heatmap peaks (5 x 5 local maxima) per tile
+  proposal_min_heatmap_score: 0.0
+  objectness_threshold: 0.5         # a peak is a cell if its objectness >= this
+  mask_threshold: 0.5               # mask decoder probability
+  min_mask_area: 20                 # px
+  seam_band_px: 4.0                 # seam candidates: stitched-heatmap peaks within this distance of a tile ownership boundary ...
+  seam_radius_px: 2.0               # ... with no kept peak within this distance are added to their owner tile
+  seam_nms_kernel: 5
+  dup_iou: 0.8                      # duplicate removal: IoU >= dup_iou and centroids <= dup_center_px apart, or
+  dup_center_px: 6.0
+  dup_iom: 0.9                      #   intersection / smaller area >= dup_iom and centroids <= dup_contain_center_px apart
+  dup_contain_center_px: 4.0
+  end_of_rod_c: 0.7                 # a mask with >= c of its area inside a higher-scoring mask is removed
+
+tracker:                            # PT
+  gate_px: 18.568147382123012       # G = max(15, 1.5 x the largest 99th-percentile plane-to-plane centroid residual), dev stacks
+  max_gap: 2                        # planes a track may miss
+  shape_cost_area: 1.0              # cost += G x (area weight x |log area ratio| + angle weight x angle difference / 90 deg)
+  shape_cost_angle: 0.25
+  offset_max_nn_px: 30.0
+
+filter:                             # PT filter: a track is removed if
+  min_length: 5                     #   it has fewer planes than this (L),
+  min_area_rel: 0.4                 #   its mean area < a x the median instance area of the stack,
+  min_score: 0.65                   #   its mean objectness < s, or it is a fragment of a longer track
+  keep_rule:
+    enabled: true
+    min_mean: 0.8
+    max_iou: 0.3
+
+refinement:                         # TR
+  hill: 0.3                         # target planes: darkness-hill fit >= 30 % of its peak
+  weak_area: 0.7                    # a mask is weak if its area < 0.7 x the track's median area ...
+  agree_iou: 0.5                    # ... or its IoU with the prior < 0.5; also the IoU to link an unused instance
+  dilation_px: 6                    # re-read region: the prior dilated by this
+  accept_prior_iou: 0.4             # a re-read mask is accepted if IoU with the prior >= this,
+  accept_area_range: [0.7, 2.4]     #   area / the track's median area in this range,
+  accept_max_overlap: 0.6           #   and IoU with every other kept track <= this
+  absorb_inside: 0.7                # unused instances >= this fraction inside an added mask are removed
+  max_passes: 5                     # repeat until no kept track changes
+
+training:                           # train.py (dev stacks 01-04 only); seed S: stage 1 uses 20260913 + S, stages 2-3 use S - 1
+  network:                          # pretraining (Omnipose) and stage 1
+    epochs: 50
+    samples_per_epoch: 1200
+    batch_size: 2
+    grad_accum: 2
+    lr: 3.0e-4
+    weight_decay: 1.0e-4
+    positive_fraction: 0.9          # crops centred on a cell (else random)
+    max_instances: 32               # centre-owned cells per crop with mask targets
+    loss: {heatmap: 1.0, objectness: 1.0, offset: 0.25, foreground: 0.5, boundary: 0.5, overlap: 0.25, instance: 1.0,
+           identity: 0.1, foreground_pos: 2.0, boundary_pos: 8.0, boundary_width: 2, overlap_pos: 4.0, mask_pos: 4.0,
+           identity_margin: 0.2}
+    synthetic: {fraction: 0.5, samples: 3000, seed: 20260926, halo: 8, overlap_range: [0.08, 0.35], attempts: 180,
+                donor_patch_max: 144}
+  decoder:                          # stage 2
+    iters: 10000
+    batch: 4
+    lr: 1.0e-3
+    weight_decay: 1.0e-4
+  proposal:                         # stage 3
+    iters: 6000
+    batch: 4
+    lr: 1.0e-4
+    weight_decay: 1.0e-4
+    p_real: 0.85
+    p_pairs: 0.05
+    interact_p: 0.0
+    cluster_samples: 3000
+    cluster_seed: 7

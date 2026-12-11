@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+runs/
+# complete focal series: released later
+data/real/*/full_stack/

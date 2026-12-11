@@ -1,0 +1,472 @@
+{
+  "dataset": "real annotated E. coli z-stacks (brightfield / phase focal series)",
+  "image_naming": "real/Stack_XX/images/Stack_XX_ZNNNN.tif; NNNN = original focal-plane index (4-digit, not renumbered)",
+  "image_format": "TIFF, uint8, single channel, 2076 x 3088 (H x W), unmodified original pixel values",
+  "annotation_format": "CVAT for video 1.1 XML (tracks of polygons; one track = one cell identity across planes)",
+  "annotation_frame_mapping": "Z = frame + frame_to_z_offset (per stack); outside='1' polygons are not cell masks",
+  "annotation_scope": "only the evaluated Z range is annotated in the public XML; context planes are model input only and must not be treated as negative (cell-free) ground truth",
+  "published_planes": "evaluated range +-2 planes (clipped to the acquired range): the input context the final segmentation model reads (planes z-2..z+2)",
+  "splits": "metadata/splits.json",
+  "microscope": "metadata/microscope.json",
+  "totals": {
+    "overall": {
+      "n_evaluated_planes": 182,
+      "gt_cells": 632,
+      "gt_masks": 9748,
+      "n_published_images": 222,
+      "stacks": 12
+    },
+    "train_dev": {
+      "n_evaluated_planes": 71,
+      "gt_cells": 202,
+      "gt_masks": 3663,
+      "n_published_images": 87,
+      "stacks": 4
+    },
+    "test": {
+      "n_evaluated_planes": 111,
+      "gt_cells": 430,
+      "gt_masks": 6085,
+      "n_published_images": 135,
+      "stacks": 8
+    }
+  },
+  "stacks": {
+    "Stack_01": {
+      "role": "train_dev",
+      "annotation_file": "real/Stack_01/Stack_01_annotations.xml",
+      "cvat_label": {
+        "cell": 34
+      },
+      "frame_to_z": "Z = frame + 124",
+      "frame_to_z_offset": 124,
+      "evaluated_frames": [
+        20,
+        33
+      ],
+      "evaluated_z_range": [
+        144,
+        157
+      ],
+      "n_evaluated_planes": 14,
+      "published_z_range": [
+        142,
+        159
+      ],
+      "n_published_images": 18,
+      "context_only_z": [
+        142,
+        143,
+        158,
+        159
+      ],
+      "gt_cells": 34,
+      "gt_masks": 476,
+      "full_stack_dir": "real/Stack_01/full_stack",
+      "full_stack_z_range": [
+        124,
+        175
+      ],
+      "n_full_stack_planes": 52
+    },
+    "Stack_02": {
+      "role": "train_dev",
+      "annotation_file": "real/Stack_02/Stack_02_annotations.xml",
+      "cvat_label": {
+        "cell": 58
+      },
+      "frame_to_z": "Z = frame + 130",
+      "frame_to_z_offset": 130,
+      "evaluated_frames": [
+        8,
+        26
+      ],
+      "evaluated_z_range": [
+        138,
+        156
+      ],
+      "n_evaluated_planes": 19,
+      "published_z_range": [
+        136,
+        158
+      ],
+      "n_published_images": 23,
+      "context_only_z": [
+        136,
+        137,
+        157,
+        158
+      ],
+      "gt_cells": 58,
+      "gt_masks": 1101,
+      "full_stack_dir": "real/Stack_02/full_stack",
+      "full_stack_z_range": [
+        130,
+        169
+      ],
+      "n_full_stack_planes": 40
+    },
+    "Stack_03": {
+      "role": "train_dev",
+      "annotation_file": "real/Stack_03/Stack_03_annotations.xml",
+      "cvat_label": {
+        "ecoli": 57
+      },
+      "frame_to_z": "Z = frame + 133",
+      "frame_to_z_offset": 133,
+      "evaluated_frames": [
+        5,
+        22
+      ],
+      "evaluated_z_range": [
+        138,
+        155
+      ],
+      "n_evaluated_planes": 18,
+      "published_z_range": [
+        136,
+        157
+      ],
+      "n_published_images": 22,
+      "context_only_z": [
+        136,
+        137,
+        156,
+        157
+      ],
+      "gt_cells": 57,
+      "gt_masks": 1026,
+      "full_stack_dir": "real/Stack_03/full_stack",
+      "full_stack_z_range": [
+        1,
+        301
+      ],
+      "n_full_stack_planes": 301
+    },
+    "Stack_04": {
+      "role": "train_dev",
+      "annotation_file": "real/Stack_04/Stack_04_annotations.xml",
+      "cvat_label": {
+        "cell": 53
+      },
+      "frame_to_z": "Z = frame + 124",
+      "frame_to_z_offset": 124,
+      "evaluated_frames": [
+        16,
+        35
+      ],
+      "evaluated_z_range": [
+        140,
+        159
+      ],
+      "n_evaluated_planes": 20,
+      "published_z_range": [
+        138,
+        161
+      ],
+      "n_published_images": 24,
+      "context_only_z": [
+        138,
+        139,
+        160,
+        161
+      ],
+      "gt_cells": 53,
+      "gt_masks": 1060,
+      "full_stack_dir": "real/Stack_04/full_stack",
+      "full_stack_z_range": [
+        1,
+        301
+      ],
+      "n_full_stack_planes": 301
+    },
+    "Stack_05": {
+      "role": "test",
+      "annotation_file": "real/Stack_05/Stack_05_annotations.xml",
+      "cvat_label": {
+        "cell": 63
+      },
+      "frame_to_z": "Z = frame + 136",
+      "frame_to_z_offset": 136,
+      "evaluated_frames": [
+        9,
+        18
+      ],
+      "evaluated_z_range": [
+        145,
+        154
+      ],
+      "n_evaluated_planes": 10,
+      "published_z_range": [
+        143,
+        156
+      ],
+      "n_published_images": 14,
+      "context_only_z": [
+        143,
+        144,
+        155,
+        156
+      ],
+      "gt_cells": 63,
+      "gt_masks": 630,
+      "full_stack_dir": "real/Stack_05/full_stack",
+      "full_stack_z_range": [
+        131,
+        156
+      ],
+      "n_full_stack_planes": 26
+    },
+    "Stack_06": {
+      "role": "test",
+      "annotation_file": "real/Stack_06/Stack_06_annotations.xml",
+      "cvat_label": {
+        "cell": 56
+      },
+      "frame_to_z": "Z = frame + 127",
+      "frame_to_z_offset": 127,
+      "evaluated_frames": [
+        20,
+        24
+      ],
+      "evaluated_z_range": [
+        147,
+        151
+      ],
+      "n_evaluated_planes": 5,
+      "published_z_range": [
+        145,
+        153
+      ],
+      "n_published_images": 9,
+      "context_only_z": [
+        145,
+        146,
+        152,
+        153
+      ],
+      "gt_cells": 56,
+      "gt_masks": 280,
+      "full_stack_dir": "real/Stack_06/full_stack",
+      "full_stack_z_range": [
+        127,
+        168
+      ],
+      "n_full_stack_planes": 42
+    },
+    "Stack_07": {
+      "role": "test",
+      "annotation_file": "real/Stack_07/Stack_07_annotations.xml",
+      "cvat_label": {
+        "cell": 50
+      },
+      "frame_to_z": "Z = frame + 137",
+      "frame_to_z_offset": 137,
+      "evaluated_frames": [
+        6,
+        23
+      ],
+      "evaluated_z_range": [
+        143,
+        160
+      ],
+      "n_evaluated_planes": 18,
+      "published_z_range": [
+        141,
+        162
+      ],
+      "n_published_images": 22,
+      "context_only_z": [
+        141,
+        142,
+        161,
+        162
+      ],
+      "gt_cells": 50,
+      "gt_masks": 887,
+      "full_stack_dir": "real/Stack_07/full_stack",
+      "full_stack_z_range": [
+        115,
+        180
+      ],
+      "n_full_stack_planes": 66
+    },
+    "Stack_08": {
+      "role": "test",
+      "annotation_file": "real/Stack_08/Stack_08_annotations.xml",
+      "cvat_label": {
+        "cell": 37
+      },
+      "frame_to_z": "Z = frame + 140",
+      "frame_to_z_offset": 140,
+      "evaluated_frames": [
+        9,
+        16
+      ],
+      "evaluated_z_range": [
+        149,
+        156
+      ],
+      "n_evaluated_planes": 8,
+      "published_z_range": [
+        147,
+        158
+      ],
+      "n_published_images": 12,
+      "context_only_z": [
+        147,
+        148,
+        157,
+        158
+      ],
+      "gt_cells": 37,
+      "gt_masks": 296,
+      "full_stack_dir": "real/Stack_08/full_stack",
+      "full_stack_z_range": [
+        140,
+        172
+      ],
+      "n_full_stack_planes": 33
+    },
+    "Stack_09": {
+      "role": "test",
+      "annotation_file": "real/Stack_09/Stack_09_annotations.xml",
+      "cvat_label": {
+        "cell": 47
+      },
+      "frame_to_z": "Z = frame + 143",
+      "frame_to_z_offset": 143,
+      "evaluated_frames": [
+        0,
+        14
+      ],
+      "evaluated_z_range": [
+        143,
+        157
+      ],
+      "n_evaluated_planes": 15,
+      "published_z_range": [
+        143,
+        157
+      ],
+      "n_published_images": 15,
+      "context_only_z": [],
+      "gt_cells": 47,
+      "gt_masks": 705,
+      "full_stack_dir": "real/Stack_09/full_stack",
+      "full_stack_z_range": [
+        143,
+        157
+      ],
+      "n_full_stack_planes": 15
+    },
+    "Stack_10": {
+      "role": "test",
+      "annotation_file": "real/Stack_10/Stack_10_annotations.xml",
+      "cvat_label": {
+        "Bacterium": 43
+      },
+      "frame_to_z": "Z = frame + 112",
+      "frame_to_z_offset": 112,
+      "evaluated_frames": [
+        32,
+        48
+      ],
+      "evaluated_z_range": [
+        144,
+        160
+      ],
+      "n_evaluated_planes": 17,
+      "published_z_range": [
+        142,
+        162
+      ],
+      "n_published_images": 21,
+      "context_only_z": [
+        142,
+        143,
+        161,
+        162
+      ],
+      "gt_cells": 43,
+      "gt_masks": 731,
+      "full_stack_dir": "real/Stack_10/full_stack",
+      "full_stack_z_range": [
+        1,
+        301
+      ],
+      "n_full_stack_planes": 301
+    },
+    "Stack_11": {
+      "role": "test",
+      "annotation_file": "real/Stack_11/Stack_11_annotations.xml",
+      "cvat_label": {
+        "cell": 68
+      },
+      "frame_to_z": "Z = frame + 127",
+      "frame_to_z_offset": 127,
+      "evaluated_frames": [
+        6,
+        29
+      ],
+      "evaluated_z_range": [
+        133,
+        156
+      ],
+      "n_evaluated_planes": 24,
+      "published_z_range": [
+        131,
+        156
+      ],
+      "n_published_images": 26,
+      "context_only_z": [
+        131,
+        132
+      ],
+      "gt_cells": 68,
+      "gt_masks": 1632,
+      "full_stack_dir": "real/Stack_11/full_stack",
+      "full_stack_z_range": [
+        127,
+        156
+      ],
+      "n_full_stack_planes": 30
+    },
+    "Stack_12": {
+      "role": "test",
+      "annotation_file": "real/Stack_12/Stack_12_annotations.xml",
+      "cvat_label": {
+        "cell": 66
+      },
+      "frame_to_z": "Z = frame + 139",
+      "frame_to_z_offset": 139,
+      "evaluated_frames": [
+        6,
+        19
+      ],
+      "evaluated_z_range": [
+        145,
+        158
+      ],
+      "n_evaluated_planes": 14,
+      "published_z_range": [
+        143,
+        158
+      ],
+      "n_published_images": 16,
+      "context_only_z": [
+        143,
+        144
+      ],
+      "gt_cells": 66,
+      "gt_masks": 924,
+      "full_stack_dir": "real/Stack_12/full_stack",
+      "full_stack_z_range": [
+        139,
+        158
+      ],
+      "n_full_stack_planes": 20
+    }
+  },
+  "full_stack": "real/Stack_XX/full_stack/Stack_XX_ZNNNN.tif: the complete acquired focal series of each stack, used only for the darkness-hill fit of track refinement (TR); not annotated, not model input, not evaluated"
+}

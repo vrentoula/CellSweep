@@ -1,0 +1,13 @@
+# Tested versions (Python 3.11).
+torch==2.14.0
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.5
+opencv-python==5.0.0.93
+tifffile==2026.3.3
+Pillow==12.3.0
+PyYAML==6.0.3
+scikit-image==0.26.0
+shapely==2.1.2
+py-ctcmetrics==1.3.3
+pytest==9.1.1
